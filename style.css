@@ -1,0 +1,172 @@
+/* VOICE: nüchternes Lagebriefing, wie ein Stabsdossier vor einer Operation
+   IDEA: Feldkarte + Dossier – das Königreich als Raute, Allianzen als Verbände
+   PICTURE: die ganze Königreichsraute mit Burg und den vier Allianzclustern
+   COLOUR and TYPE: Feldgrau/Oliv-Grund, Knochenweiss, Signalrot für Bedrohung; Barlow Condensed + Barlow
+   LAYOUT: Befund als Titel, Kennzahlen + Karte im ersten Bildschirm, Register darunter */
+:root{color-scheme:light dark;
+--bg:light-dark(#e9ebe2,#121712);--panel:light-dark(#f6f7f1,#1a211b);--ink:light-dark(#1b2019,#e6e9de);--mut:light-dark(#5a6357,#9aa595);
+--line:light-dark(#c9cebf,#2e382f);--olive:light-dark(#4d5e41,#9bb085);--red:light-dark(#b3261e,#ef5a4c);--field:light-dark(#dde2d2,#1d2a1f);
+--UEP:#7b5cd6;--ATA:#2f7fd8;--SHP:#d6455a;--RiP:#d98b1f;--300:#2a9d8f;--oth:#8b9186;
+--tS:#b3261e;--tA:#d4572a;--tB:#e39a3b;--tC:#a3a86a;--tD:#7f8a7e;--tE:#b4b9ae}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,"Noto Sans KR","Noto Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Barlow Condensed","Noto Sans KR","Noto Sans",system-ui,sans-serif;font-weight:600;line-height:1.12}
+:lang(ko){word-break:keep-all;overflow-wrap:anywhere}
+:lang(ko) h1,:lang(ko) h2,:lang(ko) h3{font-family:"Noto Sans KR",system-ui,sans-serif;font-weight:700;letter-spacing:-.01em}
+.num{font-variant-numeric:tabular-nums}
+.band{padding:clamp(20px,4vw,48px) max(4vw,16px);max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* header */
+.hd{background:var(--field);border-bottom:1px solid var(--line)}
+.hd .band{padding-bottom:0}
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.tag{display:inline-block;font:600 13px/1 "Barlow Condensed",sans-serif;padding:4px 8px;border-radius:4px;background:var(--red);color:#fff}
+.lang{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut)}
+.lang select{font:500 16px Barlow,"Noto Sans KR",sans-serif;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+h1{font-size:clamp(28px,5vw,48px);margin:12px 0 8px;text-wrap:balance;max-width:26ch}
+.sub{color:var(--mut);margin:0 0 6px;max-width:70ch}
+.note{border-left:3px solid var(--olive);padding:8px 12px;background:var(--panel);margin:12px 0 0;font-size:15px;max-width:80ch}
+nav{display:flex;flex-wrap:wrap;gap:0 2px;margin-top:14px}
+nav a{flex:none;color:var(--mut);text-decoration:none;font:600 17px/1.1 "Barlow Condensed","Noto Sans KR",sans-serif;padding:13px 10px 11px;border-bottom:3px solid transparent;min-height:46px;white-space:nowrap}
+nav a[aria-current=page]{color:var(--ink);border-color:var(--red)}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+
+/* sections */
+section[hidden]{display:none}
+h2{font-size:clamp(26px,3.6vw,36px);margin:0 0 6px}
+h3{font-size:22px;margin:0 0 6px}
+.lead{font-size:18px;max-width:70ch;margin:0 0 18px}
+.cap{color:var(--mut);font-size:14px;margin:8px 0 0}
+.muted{color:var(--mut)}
+
+/* overview */
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:start}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.kpi{background:var(--panel);padding:14px 14px 12px}
+.kpi b{display:block;font:600 clamp(26px,3.4vw,34px)/1.05 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi span{display:block;color:var(--mut);font-size:14px;line-height:1.35;margin-top:4px}
+.mapwrap{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px;margin:0}
+.mapwrap svg{display:block;width:100%;height:auto}
+.mleg{list-style:none;padding:0;margin:10px 2px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;font-size:14px}
+.mleg li{display:flex;gap:8px;align-items:baseline}
+.mleg i{flex:none;width:11px;height:11px;border-radius:50%;transform:translateY(1px)}
+.mleg b{font-weight:600}.mleg span{color:var(--mut)}
+.info{min-height:44px;font-size:15px;padding:10px 4px 0}
+.finds{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.finds li{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px}
+.finds li b{font:600 19px/1.25 "Barlow Condensed","Noto Sans KR",sans-serif}
+.finds li p{margin:0;grid-column:2;color:var(--mut);font-size:15px}
+.dot{width:12px;height:12px;border-radius:50%;margin-top:5px;grid-row:span 2}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:8em minmax(0,1fr) 5.6em;gap:10px;align-items:center;font-size:15px}
+.bar .tr{height:18px;background:var(--field);border-radius:3px;overflow:hidden}
+.bar .tr div{height:100%}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mut);margin:8px 2px 0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+
+/* alliances */
+.fig{position:relative;min-height:330px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px}
+.card h3{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.chip{display:inline-block;font:600 15px/1 "Barlow Condensed",sans-serif;padding:4px 7px;border-radius:4px;color:#fff}
+.mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin:10px 0}
+.mini div{font-size:14px;color:var(--mut)}.mini b{display:block;color:var(--ink);font:600 22px/1.1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.stack{display:flex;height:16px;border-radius:3px;overflow:hidden;background:var(--field);margin:4px 0}
+.stack div{height:100%}
+.sl{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:13px;color:var(--mut)}
+.sl i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--mut);font-weight:500}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.card p{margin:8px 0 0;font-size:15px}
+.ol{list-style:none;padding:0;margin:0}
+.ol li{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+
+/* players */
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.ctl button{min-height:40px;padding:6px 12px;border-radius:20px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:500 15px/1 Barlow,"Noto Sans KR",sans-serif;cursor:pointer}
+.ctl button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.row2{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.row2 input,.row2 select{font:16px Barlow,"Noto Sans KR",sans-serif;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+.row2 input{flex:1 1 220px}
+.plist{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
+.pr{display:grid;grid-template-columns:2.6em minmax(0,1fr) 6.2em 3.2em 2.2em;gap:8px;align-items:center;width:100%;padding:10px 12px;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;min-height:48px}
+.pr:hover{background:var(--field)}
+.pr .p{color:var(--mut);font-variant-numeric:tabular-nums;font-size:14px}
+.pr .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+.pr .nm small{font-weight:700;margin-right:6px}
+.pr .k{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pr .s{font-size:13px;color:var(--mut);text-align:center}
+.tb{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:5px;color:#fff;font:700 15px/1 "Barlow Condensed",sans-serif}
+.pd{padding:10px 14px 14px 3.4em;border-bottom:1px solid var(--line);font-size:15px;background:var(--field)}
+.pd dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:3px 14px;margin:0}
+.pd dt{color:var(--mut)}.pd dd{margin:0}
+.count{color:var(--mut);font-size:14px;margin:0 0 8px}
+#ptab{display:none}
+@media(max-width:480px){.pr{grid-template-columns:2.2em minmax(0,1fr) 5.8em 2.2em}.pr .s{display:none}.pd{padding-left:14px}}
+
+/* targets */
+.zg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.z{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.z h3{font-size:21px}
+.z p{margin:6px 0 0;font-size:15px}
+.z .f{font:600 30px/1.1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.z.warn{border-color:var(--red)}
+
+/* data */
+.dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.dl ul{padding-left:18px;margin:6px 0 0;font-size:15px}
+details{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:24px 16px 40px}
+
+/* password gate */
+.locked .hd,.locked main,.locked footer{display:none}
+body:not(.locked) .gate{display:none}
+.gate{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px 16px;background:var(--field)}
+.gcard{width:min(100%,400px);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:26px 22px;display:grid;gap:12px}
+.glock{width:48px;height:48px}
+.gcard h1{font-size:32px;margin:0 0 4px}
+.gl{font-size:15px;color:var(--mut)}
+.gpw{display:flex;gap:8px}
+.gpw input{flex:1;font:17px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.gpw button,.lockbtn{min-height:44px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:500 15px Barlow,"Noto Sans KR",sans-serif;cursor:pointer}
+.grem{display:flex;gap:10px;align-items:center;font-size:15px;min-height:32px}
+.grem input{width:20px;height:20px;accent-color:var(--olive)}
+.gbtn{min-height:50px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);font:600 20px/1 "Barlow Condensed","Noto Sans KR",sans-serif;cursor:pointer}
+.gbtn[disabled]{opacity:.55;cursor:progress}
+.gmsg{min-height:22px;margin:0;color:var(--red);font-size:15px}
+.gmsg.wait{color:var(--mut)}
+.glang{display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:14px;color:var(--mut);border-top:1px solid var(--line);padding-top:12px}
+.glang select{font:500 16px Barlow,"Noto Sans KR",sans-serif;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+.hr2{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+/* print */
+@media print{
+ @page{size:A4;margin:12mm 11mm}
+ :root{color-scheme:light}
+ body{font-size:12.5px;background:#fff}
+ .band{padding:8px 0;max-width:none}
+ .hd{background:#fff;border:0}
+ nav,.lang,.lockbtn,.ctl,.row2,.info{display:none!important}
+ section[hidden]{display:block!important}
+ main>section{break-before:page}
+ main>section:first-child{break-before:auto}
+ .top{grid-template-columns:minmax(0,1fr)!important}
+ .mapwrap{max-width:120mm;margin:6px auto 0}
+ .kpis{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .grid,.zg,.dl{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .fig,.card,.z,.finds li,.mapwrap,tr{break-inside:avoid}
+ h2,h3{break-after:avoid}
+ details{display:block}
+ #ptab{display:table;font-size:10.5px}#ptab td,#ptab th{padding:2px 5px}
+ .plist,.count{display:none!important}
+ footer{display:none}
+}

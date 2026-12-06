@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protected report</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 30 16 16 30 2 16z' fill='%231d2a1f'/%3E%3Cpath d='M10 19h12v-7l-3 2.5-3-3.5-3 3.5-3-2.5z' fill='%23ef5a4c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+<div id="gate" class="gate">
+ <form id="gform" class="gcard">
+  <svg class="glock" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 45 24 24 45 3 24z" fill="var(--field)" stroke="var(--olive)" stroke-width="2"/><rect x="15" y="22" width="18" height="13" rx="2" fill="var(--ink)"/><path d="M18.5 22v-4a5.5 5.5 0 0 1 11 0v4" fill="none" stroke="var(--ink)" stroke-width="3"/></svg>
+  <h1 id="g_t">Protected report</h1>
+  <label class="gl" for="gpw" id="g_p">Password</label>
+  <div class="gpw"><input id="gpw" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required><button type="button" id="gshow">Show</button></div>
+  <label class="grem"><input type="checkbox" id="grem"><span id="g_r">Remember on this device</span></label>
+  <button type="submit" id="gopen" class="gbtn">Open</button>
+  <p id="gmsg" class="gmsg" role="status" aria-live="polite"></p>
+  <label class="glang"><span id="g_l">Language</span><select id="glang"></select></label>
+ </form>
+ <noscript><p class="gmsg">JavaScript is required.</p></noscript>
+</div>
+<header class="hd"><div class="band">
+ <div class="hrow">
+  <span class="tag" data-t="badge">Test run</span>
+  <div class="hr2"><label class="lang"><span data-t="lang">Language</span><select id="lang" aria-label="Language"></select></label><button type="button" id="lockbtn" class="lockbtn" data-t="lock">Lock</button></div>
+ </div>
+ <h1 id="title"></h1>
+ <p class="sub" id="subtitle"></p>
+ <p class="note" data-t="note"></p>
+ <nav id="nav" aria-label="Sections">
+  <a href="#overview" data-t="nav_overview">Overview</a><a href="#alliances" data-t="nav_alliances">Alliances</a><a href="#players" data-t="nav_players">Players</a><a href="#targets" data-t="nav_targets">Targets</a><a href="#data" data-t="nav_data">Data</a>
+ </nav>
+</div></header>
+
+<main>
+<section id="overview"><div class="band">
+ <div class="top">
+  <div>
+   <h2 data-t="ov_h2"></h2>
+   <p class="lead" id="lead"></p>
+   <div class="kpis" id="kpis"></div>
+  </div>
+  <figure class="mapwrap">
+   <svg id="ovmap" role="img"></svg>
+   <ul class="mleg" id="mleg"></ul>
+   <div class="info" id="ovinfo"></div>
+   <figcaption class="cap" data-t="map_cap"></figcaption>
+  </figure>
+ </div>
+ <h3 style="margin-top:34px" data-t="finds_h3"></h3>
+ <ul class="finds" id="finds"></ul>
+ <h3 style="margin-top:34px" data-t="bars_h3"></h3>
+ <div class="bars" id="albars"></div>
+ <p class="cap" data-t="bars_cap"></p>
+</div></section>
+
+<section id="alliances" hidden><div class="band">
+ <h2 data-t="al_h2"></h2>
+ <p class="lead" id="allead"></p>
+ <h3 data-t="strip_h3"></h3>
+ <div class="fig" id="stripfig"><svg id="strip" role="img"></svg></div>
+ <div class="legend" id="tierleg"></div>
+ <p class="cap" data-t="strip_cap"></p>
+ <h3 style="margin-top:30px" data-t="dossiers_h3"></h3>
+ <div class="grid" id="dossiers"></div>
+ <h3 style="margin-top:30px" data-t="others_h3"></h3>
+ <ul class="ol" id="others"></ul>
+ <p class="cap" data-t="others_cap"></p>
+</div></section>
+
+<section id="players" hidden><div class="band">
+ <h2 data-t="pl_h2"></h2>
+ <p class="lead" data-t="pl_lead"></p>
+ <div class="ctl" id="fal"></div>
+ <div class="ctl" id="ftier"></div>
+ <div class="row2">
+  <input id="q" type="search" autocomplete="off">
+  <select id="sort"></select>
+ </div>
+ <p class="count" id="count"></p>
+ <div class="plist" id="plist"></div>
+ <table id="ptab"></table>
+</div></section>
+
+<section id="targets" hidden><div class="band">
+ <h2 data-t="tg_h2"></h2>
+ <p class="lead" data-t="tg_lead"></p>
+ <h3 data-t="weak_h3"></h3>
+ <div class="zg" id="weak"></div>
+ <h3 style="margin-top:28px" data-t="danger_h3"></h3>
+ <div class="zg" id="danger"></div>
+</div></section>
+
+<section id="data" hidden><div class="band">
+ <h2 data-t="da_h2"></h2>
+ <p class="lead" id="dlead"></p>
+ <div class="dl">
+  <div class="card"><h3 data-t="da_in_h3"></h3><ul id="din"></ul></div>
+  <div class="card"><h3 data-t="da_gap_h3"></h3><ul id="dgap"></ul></div>
+  <div class="card"><h3 data-t="da_need_h3"></h3><ul id="dneed"></ul></div>
+ </div>
+ <details><summary data-t="terms"></summary><ul id="terms" style="font-size:15px"></ul></details>
+</div></section>
+</main>
+<footer data-t="footer"></footer>
+
+<script src="data.enc.js"></script>
+<script src="gate.js"></script>
+</body>
+</html>
