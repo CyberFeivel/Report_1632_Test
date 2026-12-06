@@ -188,17 +188,93 @@ function data(){
  $('#terms').innerHTML=T.terms_l.map(([b,t])=>`<li><b>${esc(b)}</b>: ${esc(t)}</li>`).join('');
 }
 
+/* ---------- battle plan ---------- */
+const PL=D.plan;
+const FC=['#8c2f39','#b5543c','#c08a2e','#5f7a3a','#3d6f78'];
+const PI=Object.fromEntries(P.map(p=>[p.name,p]));
+const hm=m=>String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const t0=PL?(+PL.start.slice(0,2))*60+(+PL.start.slice(3,5)):0;
+function loc(m){const d=new Date();d.setUTCHours(Math.floor(m/60)%24,m%60,0,0);return d.toLocaleTimeString(T._loc,{hour:'2-digit',minute:'2-digit',hourCycle:'h23'})}
+function planCalc(){
+ const att=PL.participants.map(n=>PI[n]||{name:n,kraft:0,allianz:'?',stufe:''}).sort((a,b)=>b.kraft-a.kraft);
+ return PL.targets.map((t,wi)=>{
+  const cities=t.members.slice().sort((a,b)=>b.power-a.power);
+  const need=c=>c.power>=20?3:c.power>=8?2:1;
+  const slots=[];for(let r=1;r<=3;r++)cities.forEach(c=>{if(need(c)>=r)slots.push(c)});
+  for(let i=0;slots.length<att.length&&i<cities.length*4;i++)slots.push(cities[i%cities.length]); // alle sind dabei: Rest verstärkt die stärksten Städte
+  const load=new Map(att.map(a=>[a.name,0])),asg=new Map(cities.map(c=>[c.name,[]]));
+  let k=0;
+  for(const c of slots){let tries=0;
+   while(tries<att.length&&load.get(att[k%att.length].name)>=PL.marches){k++;tries++}
+   if(tries>=att.length)break;
+   const a=att[k%att.length];asg.get(c.name).push(a);load.set(a.name,load.get(a.name)+1);k++;
+  }
+  const used=[...load.values()].filter(v=>v>0).length;
+  return {i:wi,t,from:t0+wi*PL.minutes,to:t0+(wi+1)*PL.minutes,cities,asg,used,open:cities.filter(c=>!asg.get(c.name).length),
+   power:cities.reduce((s,c)=>s+c.power,0),color:FC[wi%FC.length]};
+ });
+}
+let W=[];
+function gantt(){
+ const svg=$('#gantt'),Wd=svg.clientWidth,H=svg.clientHeight;if(!Wd||!PL)return;
+ const a=t0-PL.prep,b=t0+PL.targets.length*PL.minutes+5,Lm=24,R=24,x=m=>Lm+(Wd-Lm-R)*(m-a)/(b-a),y0=30,bh=Math.min(56,H-70);
+ let h='';
+ for(let m=a;m<=b;m+=5){const big=(m-t0)%10===0||Wd>=560;h+=`<line x1="${x(m)}" x2="${x(m)}" y1="${y0-6}" y2="${y0+bh+6}" stroke="var(--line)"/>`+(big?`<text x="${x(m)}" y="${y0+bh+24}" font-size="12" text-anchor="middle" fill="var(--mut)">${hm(m)}</text>`:'')}
+ h+=`<rect x="${x(a)}" y="${y0}" width="${x(t0)-x(a)}" height="${bh}" fill="var(--field)" stroke="var(--line)"/><text x="${(x(a)+x(t0))/2}" y="${y0+bh/2+5}" font-size="13" text-anchor="middle" fill="var(--mut)">${esc(T.bp_prep)}</text>`;
+ W.forEach(w=>{const x1=x(w.from),x2=x(w.to);h+=`<rect x="${x1+1}" y="${y0}" width="${x2-x1-2}" height="${bh}" rx="4" fill="${w.color}"/>`;
+  if(x2-x1>34)h+=`<text x="${(x1+x2)/2}" y="${y0+bh/2+6}" font-size="${x2-x1>60?16:13}" font-weight="700" text-anchor="middle" fill="#fff">${esc(w.t.tag)}</text>`});
+ h+=`<text x="${x(t0)}" y="${y0-12}" font-size="12" font-weight="700" text-anchor="middle" fill="var(--red)">${hm(t0)} UTC</text>`;
+ svg.innerHTML=h;
+}
+new ResizeObserver(gantt).observe($('#gantt'));
+function plan(){
+ if(!PL){$('#nav a[href="#plan"]').hidden=true;return}
+ W=planCalc();
+ const end=t0+PL.targets.length*PL.minutes,n=PL.participants.length,nc=W.reduce((s,w)=>s+w.cities.length,0);
+ $('#bplead').textContent=T.bp_lead(PL.start,PL.minutes,n);
+ $('#bpex').hidden=!PL.example;
+ const kp=[[hm(t0),T.bp_k_start+' (UTC)',T.bp_k_local(loc(t0))],[hm(end),T.bp_k_end+' (UTC)',T.bp_k_local(loc(end))],[String(n),T.bp_k_part,PL.example?T.bp_k_part_ex:T.bp_k_part_poll],[String(nc),T.bp_k_cities,T.bp_k_cities_sub(W.length)]];
+ $('#bpk').innerHTML=kp.map(([v,l,s])=>`<div class="kpi"><b>${esc(v)}</b><span>${esc(l)}<br>${esc(s)}</span></div>`).join('');
+ $('#gantt').setAttribute('aria-label',T.bp_gantt_aria);
+ const tm=m=>`<div class="tm"><b>${hm(m)}</b><span>${esc(T.bp_k_local(loc(m)))}</span></div>`;
+ let h=`<li class="wave soft">${tm(t0-PL.prep)}<div><h4>${esc(T.bp_prep)}</h4><p>${esc(T.bp_prep_t)}</p></div></li>`;
+ h+=W.map(w=>`<li class="wave" style="--wc:${w.color}">${tm(w.from)}<div><h4>${esc(T.bp_wave(w.i+1))} · ${esc(w.t.tag)}${w.t.name?' '+esc(w.t.name):''}</h4><p>${esc(T.bp_wave_sub(w.cities.length,fM(w.power),w.used))}</p>
+  <details><summary>${esc(T.bp_show)}</summary><div class="tw"><table><thead><tr><th>${esc(T.bp_th[0])}</th><th class="n">${esc(T.bp_th[1])}</th><th>${esc(T.bp_th[2])}</th><th>${esc(T.bp_th[3])}</th></tr></thead><tbody>
+  ${w.cities.map(c=>`<tr><td>${esc(c.name)}</td><td class="n">${esc(fM(c.power))}</td><td>${esc(c.level)}</td><td class="at">${w.asg.get(c.name).map(a=>esc(a.name)).join(', ')||'–'}</td></tr>`).join('')}</tbody></table></div></details>
+  ${w.open.length?`<p class="open">${esc(T.bp_open(w.open.length))}</p>`:''}</div></li>`).join('');
+ h+=`<li class="wave soft">${tm(end)}<div><h4>${esc(T.bp_done)}</h4></div></li>`;
+ $('#waves').innerHTML=h;
+ let me='';try{me=localStorage.getItem('kvk-me')||''}catch(e){}
+ const names=PL.participants.slice().sort((a,b)=>a.localeCompare(b,T._loc));
+ $('#mesel').innerHTML=`<option value="">${esc(T.bp_me_pick)}</option>`+names.map(nm=>`<option value="${esc(nm)}">${esc(nm)}</option>`).join('');
+ $('#mesel').value=names.includes(me)?me:'';
+ orders();
+ const by={};PL.participants.forEach(nm=>{const a=(PI[nm]||{}).allianz||'?';(by[a]=by[a]||[]).push(nm)});
+ $('#parth').textContent=T.bp_part_h3(n);
+ $('#parts').innerHTML=Object.keys(by).sort((a,b)=>by[b].length-by[a].length).map(a=>`<li><b style="color:${acol(a)}">${esc(a)}</b>${by[a].map(esc).join(', ')}</li>`).join('');
+ $('#bphow').innerHTML=T.bp_how.map(t=>`<li>${esc(t)}</li>`).join('');
+ gantt();
+}
+function orders(){
+ const nm=$('#mesel').value,out=$('#meout');
+ if(!nm){out.innerHTML='';return}
+ const rows=W.map(w=>{const mine=w.cities.filter(c=>w.asg.get(c.name).some(a=>a.name===nm)).map(c=>c.name);return `<tr><td class="n">${hm(w.from)}</td><td class="n">${esc(loc(w.from))}</td><td><b style="color:${w.color}">${esc(w.t.tag)}</b></td><td>${mine.length?mine.map(esc).join(' + '):'–'}</td></tr>`});
+ out.innerHTML=`<table><thead><tr>${T.bp_me_th.map((t,i)=>`<th${i<2?' class="n"':''}>${esc(t)}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`;
+}
+$('#mesel').onchange=()=>{try{localStorage.setItem('kvk-me',$('#mesel').value)}catch(e){}orders()};
+
 /* ---------- render + tabs ---------- */
-function render(){statics();overview();alliances();filters();plist();ptab();targets();data()}
+function render(){statics();overview();plan();alliances();filters();plist();ptab();targets();data()}
 const secs=[...document.querySelectorAll('main>section')];
 function show(id){
  if(!secs.some(s=>s.id===id))id='overview';
  secs.forEach(s=>s.hidden=s.id!==id);
  document.querySelectorAll('#nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+id?'page':'false'));
  if(id==='alliances')strip();
+ if(id==='plan')gantt();
 }
 window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
-window.addEventListener('beforeprint',()=>{secs.forEach(s=>s.hidden=false);document.querySelectorAll('details').forEach(d=>d.open=true);strip()});
+window.addEventListener('beforeprint',()=>{secs.forEach(s=>s.hidden=false);document.querySelectorAll('details').forEach(d=>d.open=true);strip();gantt()});
 window.addEventListener('afterprint',()=>{show(location.hash.slice(1));strip()});
 render();
 show(location.hash.slice(1));

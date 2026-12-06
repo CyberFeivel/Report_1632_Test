@@ -127,6 +127,32 @@ details{margin-top:18px;background:var(--panel);border:1px solid var(--line);bor
 summary{cursor:pointer;font-weight:600;min-height:28px}
 footer{color:var(--mut);font-size:13px;text-align:center;padding:24px 16px 40px}
 
+/* battle plan */
+.bpex{margin:0 0 16px}
+.bpk{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:700px){.bpk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gantt{min-height:126px;margin-bottom:22px}
+.bpcols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.bpcols{grid-template-columns:minmax(0,1fr)}}
+.waves{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.wave{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:12px;background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--wc,var(--line));border-radius:8px;padding:12px 14px}
+.wave .tm b{display:block;font:600 27px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.wave .tm span{display:block;font-size:13px;color:var(--mut);margin-top:3px}
+.wave h4{margin:0;font:600 20px/1.2 "Barlow Condensed","Noto Sans KR",sans-serif}
+.wave p{margin:3px 0 0;font-size:14px;color:var(--mut)}
+.wave details{margin:8px 0 0;padding:0;border:0;background:none}
+.wave summary{font-size:15px;color:var(--ink);padding:6px 0;min-height:36px}
+.wave table{font-size:13px;margin-top:4px}
+.wave td.at{white-space:normal}
+.wave .open{color:var(--red);font-size:14px;margin-top:6px}
+.wave.soft{background:var(--field)}
+.wave .tw{overflow-x:auto}
+.wave td:first-child{white-space:nowrap}
+@media(max-width:520px){.wave{grid-template-columns:minmax(0,1fr);gap:4px}.wave .tm{display:flex;gap:10px;align-items:baseline}.wave .tm span{margin:0}}
+.me select{width:100%;font:16px Barlow,"Noto Sans KR",sans-serif;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);margin:8px 0 10px}
+.me table td:last-child{white-space:normal}
+#parts li b{margin-right:6px}
+
 /* password gate */
 .locked .hd,.locked main,.locked footer{display:none}
 body:not(.locked) .gate{display:none}
