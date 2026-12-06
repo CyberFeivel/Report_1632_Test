@@ -6,10 +6,12 @@
   ko:{t:'보호된 보고서',p:'비밀번호',o:'열기',r:'이 기기에서 기억하기',w:'비밀번호가 틀렸습니다.',c:'확인 중…',l:'언어',s:'보기',h:'숨기기',x:'이 브라우저에서는 보고서를 열 수 없습니다. 최신 브라우저를 사용하세요.'},
   es:{t:'Informe protegido',p:'Contraseña',o:'Abrir',r:'Recordar en este dispositivo',w:'Contraseña incorrecta.',c:'Comprobando…',l:'Idioma',s:'Mostrar',h:'Ocultar',x:'Este navegador no puede abrir el informe. Usa un navegador actualizado.'},
   nl:{t:'Beveiligd rapport',p:'Wachtwoord',o:'Openen',r:'Onthouden op dit apparaat',w:'Onjuist wachtwoord.',c:'Controleren…',l:'Taal',s:'Tonen',h:'Verbergen',x:'Deze browser kan het rapport niet openen. Gebruik een actuele browser.'},
+  ar:{t:'تقرير محمي',p:'كلمة المرور',o:'فتح',r:'تذكرني على هذا الجهاز',w:'كلمة المرور غير صحيحة.',c:'جارٍ التحقق…',l:'اللغة',s:'إظهار',h:'إخفاء',x:'لا يمكن لهذا المتصفح فتح التقرير. يُرجى استخدام متصفح حديث.'},
   pt:{t:'Relatório protegido',p:'Senha',o:'Abrir',r:'Lembrar neste dispositivo',w:'Senha incorreta.',c:'Verificando…',l:'Idioma',s:'Mostrar',h:'Ocultar',x:'Este navegador não consegue abrir o relatório. Use um navegador atualizado.'}
  };
- var NAMES={en:'English',de:'Deutsch',ko:'한국어',es:'Español',nl:'Nederlands',pt:'Português'};
+ var NAMES={en:'English',de:'Deutsch',ko:'한국어',es:'Español',nl:'Nederlands',pt:'Português',ar:'العربية'};
  var KEY='kvk-pw';
+ var V='';try{V=new URL(document.currentScript.src).searchParams.get('v')||''}catch(e){}
  function $(id){return document.getElementById(id)}
  function store(k,v,local){try{(local?localStorage:sessionStorage).setItem(k,v)}catch(e){}}
  function read(k){try{return sessionStorage.getItem(k)||localStorage.getItem(k)}catch(e){return null}}
@@ -19,7 +21,7 @@
  try{var q=new URLSearchParams(location.search).get('lang');if(G[q])lang=q;else{var s=localStorage.getItem('kvk-lang');if(G[s])lang=s}}catch(e){}
  var shown=false;
  function texts(){
-  var g=G[lang];document.documentElement.lang=lang;document.title=g.t;
+  var g=G[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.title=g.t;
   $('g_t').textContent=g.t;$('g_p').textContent=g.p;$('gopen').textContent=g.o;$('g_r').textContent=g.r;$('g_l').textContent=g.l;
   $('gshow').textContent=shown?g.h:g.s;$('glang').value=lang;
  }
@@ -42,7 +44,7 @@
  }
  function start(src){
   var s=document.createElement('script');s.textContent=src;document.head.appendChild(s);
-  var a=document.createElement('script');a.src='app.js';
+  var a=document.createElement('script');a.src='app.js'+(V?'?v='+V:'');
   a.onload=function(){document.body.classList.remove('locked');var g=$('gate');if(g)g.remove();window.scrollTo(0,0)};
   document.body.appendChild(a);
  }

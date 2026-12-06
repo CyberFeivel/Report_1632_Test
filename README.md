@@ -1,6 +1,6 @@
 # Geschützter KvK-Bericht – Kingshot (Testlauf)
 
-Statische Website für GitHub Pages, **passwortgeschützt**. Standardsprache Englisch, umschaltbar auf Deutsch, Koreanisch, Spanisch, Niederländisch und Portugiesisch.
+Statische Website für GitHub Pages, **passwortgeschützt**. Standardsprache Englisch, umschaltbar auf Deutsch, Koreanisch, Spanisch, Niederländisch, Portugiesisch und Arabisch (mit Rechts-nach-links-Darstellung).
 
 ## Wie der Schutz funktioniert
 
@@ -39,14 +39,18 @@ Die alten Dateien `data.js` und `i18n.js` enthielten die Daten im Klartext. Auch
 
 - Passwort eingeben, **Open**. Mit «Remember on this device» merkt sich der Browser das Passwort; sonst nur bis der Tab geschlossen wird.
 - **Lock** oben rechts sperrt die Seite wieder und löscht das gemerkte Passwort.
-- Sprache: Menü auf der Sperrseite oder oben rechts. Direktlinks: `?lang=de`, `?lang=ko`, `?lang=es`, `?lang=nl`, `?lang=pt`.
+- Sprache: Menü auf der Sperrseite oder oben rechts. Direktlinks: `?lang=de`, `?lang=ko`, `?lang=es`, `?lang=nl`, `?lang=pt`, `?lang=ar`.
 
 ## Daten aktualisieren oder Passwort ändern
 
 Neue Daten oder ein neues Passwort bedeuten eine neue `data.enc.js` (von Claude erzeugt). Einfach hochladen und die alte ersetzen.
 
+## Aktualisieren und Versionsnummern
+
+Bei jedem Update **alle Dateien** hochladen und überschreiben. `index.html` lädt die Skripte mit einer Versionsnummer (`?v=5`); dadurch holen Handys und Browser nach einem Update automatisch die neuen Dateien statt alte aus dem Zwischenspeicher.
+
 ---
 
 ## English
 
-Password-protected static site. All report data and texts are only stored encrypted in `data.enc.js` (AES-256-GCM, key derived from the password with PBKDF2-SHA256, 600,000 iterations); the browser decrypts them after the correct password is entered. The password is not stored in this repository – share it directly. *Remember on this device* keeps it in the browser; **Lock** removes it again.
+Password-protected static site in 7 languages (English default; German, Korean, Spanish, Dutch, Portuguese, Arabic with right-to-left layout). All report data and texts are only stored encrypted in `data.enc.js` (AES-256-GCM, key derived from the password with PBKDF2-SHA256, 600,000 iterations); the browser decrypts them after the correct password is entered. The password is not stored in this repository – share it directly. *Remember on this device* keeps it in the browser; **Lock** removes it again.

@@ -1,7 +1,7 @@
 /* Gegnerbericht – Darstellung. Daten: data.js, Texte: i18n.js */
 {
 const D=window.REPORT_DATA, L=window.I18N;
-const LANGS=['en','de','ko','es','nl','pt'];
+const LANGS=['en','de','ko','es','nl','pt','ar'];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const S=D.summary, P=D.players, A=Object.fromEntries(D.alliances.map(a=>[a.tag,a]));
@@ -40,7 +40,7 @@ function setLang(l){
 
 /* ---------- static texts ---------- */
 function statics(){
- document.documentElement.lang=lang;
+ document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
  document.title=T.doc_title;
  document.querySelectorAll('[data-t]').forEach(el=>{const v=T[el.dataset.t];if(typeof v==='string')el.textContent=v});
  $('#lang').value=lang;$('#lang').setAttribute('aria-label',T.lang);
