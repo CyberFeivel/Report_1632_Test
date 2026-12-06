@@ -30,7 +30,7 @@ const tagTxt=t=>t==='—'?'–':t;
 
 $('#lang').innerHTML=LANGS.map(l=>`<option value="${l}">${esc(L[l]._name)}</option>`).join('');
 $('#lang').onchange=e=>setLang(e.target.value);
-$('#lockbtn').onclick=()=>{try{localStorage.removeItem('kvk-pw');sessionStorage.removeItem('kvk-pw')}catch(e){}location.reload()};
+if($('#lockbtn'))$('#lockbtn').onclick=()=>{try{localStorage.removeItem('kvk-pw');sessionStorage.removeItem('kvk-pw')}catch(e){}location.reload()};
 function setLang(l){
  lang=LANGS.includes(l)?l:'en';T=L[lang];
  try{localStorage.setItem('kvk-lang',lang)}catch(e){}
@@ -111,7 +111,7 @@ function strip(){
  });
  svg.innerHTML=h;
 }
-new ResizeObserver(strip).observe($('#strip'));
+if($('#strip'))new ResizeObserver(strip).observe($('#strip'));
 function alliances(){
  const a300=A['300'],uep=A.UEP;
  $('#allead').textContent=dd(T.al_lead(fM(a300.schnitt),fM(uep.schnitt)));
@@ -216,7 +216,7 @@ function planCalc(){
 }
 let W=[];
 function gantt(){
- const svg=$('#gantt'),Wd=svg.clientWidth,H=svg.clientHeight;if(!Wd||!PL)return;
+ const svg=$('#gantt');if(!svg||!PL)return;const Wd=svg.clientWidth,H=svg.clientHeight;if(!Wd)return;
  const a=t0-PL.prep,b=t0+PL.targets.length*PL.minutes+5,Lm=24,R=24,x=m=>Lm+(Wd-Lm-R)*(m-a)/(b-a),y0=30,bh=Math.min(56,H-70);
  let h='';
  for(let m=a;m<=b;m+=5){const big=(m-t0)%10===0||Wd>=560;h+=`<line x1="${x(m)}" x2="${x(m)}" y1="${y0-6}" y2="${y0+bh+6}" stroke="var(--line)"/>`+(big?`<text x="${x(m)}" y="${y0+bh+24}" font-size="12" text-anchor="middle" fill="var(--mut)">${hm(m)}</text>`:'')}
@@ -226,9 +226,9 @@ function gantt(){
  h+=`<text x="${x(t0)}" y="${y0-12}" font-size="12" font-weight="700" text-anchor="middle" fill="var(--red)">${hm(t0)} UTC</text>`;
  svg.innerHTML=h;
 }
-new ResizeObserver(gantt).observe($('#gantt'));
+if($('#gantt'))new ResizeObserver(gantt).observe($('#gantt'));
 function plan(){
- if(!PL){$('#nav a[href="#plan"]').hidden=true;return}
+ if(!PL||!$('#plan')){const a=$('#nav a[href="#plan"]');if(a)a.hidden=true;return}
  W=planCalc();
  const end=t0+PL.targets.length*PL.minutes,n=PL.participants.length,nc=W.reduce((s,w)=>s+w.cities.length,0);
  $('#bplead').textContent=T.bp_lead(PL.start,PL.minutes,n);
@@ -256,12 +256,12 @@ function plan(){
  gantt();
 }
 function orders(){
- const nm=$('#mesel').value,out=$('#meout');
+ if(!$('#mesel'))return;const nm=$('#mesel').value,out=$('#meout');
  if(!nm){out.innerHTML='';return}
  const rows=W.map(w=>{const mine=w.cities.filter(c=>w.asg.get(c.name).some(a=>a.name===nm)).map(c=>c.name);return `<tr><td class="n">${hm(w.from)}</td><td class="n">${esc(loc(w.from))}</td><td><b style="color:${w.color}">${esc(w.t.tag)}</b></td><td>${mine.length?mine.map(esc).join(' + '):'–'}</td></tr>`});
  out.innerHTML=`<table><thead><tr>${T.bp_me_th.map((t,i)=>`<th${i<2?' class="n"':''}>${esc(t)}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`;
 }
-$('#mesel').onchange=()=>{try{localStorage.setItem('kvk-me',$('#mesel').value)}catch(e){}orders()};
+if($('#mesel'))$('#mesel').onchange=()=>{try{localStorage.setItem('kvk-me',$('#mesel').value)}catch(e){}orders()};
 
 /* ---------- render + tabs ---------- */
 function render(){statics();overview();plan();alliances();filters();plist();ptab();targets();data()}

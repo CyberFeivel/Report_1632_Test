@@ -34,7 +34,7 @@
  <p class="sub" id="subtitle"></p>
  <p class="note" data-t="note"></p>
  <nav id="nav" aria-label="Sections">
-  <a href="#overview" data-t="nav_overview">Overview</a><a href="#alliances" data-t="nav_alliances">Alliances</a><a href="#players" data-t="nav_players">Players</a><a href="#targets" data-t="nav_targets">Targets</a><a href="#data" data-t="nav_data">Data</a>
+  <a href="#overview" data-t="nav_overview">Overview</a><a href="#plan" data-t="nav_plan">Battle plan</a><a href="#alliances" data-t="nav_alliances">Alliances</a><a href="#players" data-t="nav_players">Players</a><a href="#targets" data-t="nav_targets">Targets</a><a href="#data" data-t="nav_data">Data</a>
  </nav>
 </div></header>
 
@@ -58,6 +58,29 @@
  <h3 style="margin-top:34px" data-t="bars_h3"></h3>
  <div class="bars" id="albars"></div>
  <p class="cap" data-t="bars_cap"></p>
+</div></section>
+
+<section id="plan" hidden><div class="band">
+ <h2 data-t="bp_h2"></h2>
+ <p class="lead" id="bplead"></p>
+ <p class="note bpex" id="bpex" data-t="bp_example"></p>
+ <div class="kpis bpk" id="bpk"></div>
+ <h3 style="margin-top:26px" data-t="bp_gantt_h3"></h3>
+ <div class="fig gantt" id="ganttfig"><svg id="gantt" role="img"></svg></div>
+ <div class="bpcols">
+  <ol class="waves" id="waves"></ol>
+  <div>
+   <div class="card me">
+    <h3 data-t="bp_me_h3"></h3>
+    <p class="muted" data-t="bp_me_hint"></p>
+    <select id="mesel"></select>
+    <div id="meout"></div>
+   </div>
+   <h3 id="parth" style="margin-top:22px"></h3>
+   <ul class="ol" id="parts"></ul>
+   <details><summary data-t="bp_how_h3"></summary><ul id="bphow" style="font-size:15px"></ul></details>
+  </div>
+ </div>
 </div></section>
 
 <section id="alliances" hidden><div class="band">
